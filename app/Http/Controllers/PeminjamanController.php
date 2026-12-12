@@ -50,7 +50,7 @@ class PeminjamanController extends Controller
         $r->validate([
             'id_anggota' => 'required|exists:anggota,id_anggota',
             'id_petugas' => 'required|exists:petugas,id_petugas',
-            'tgl_pinjam' => 'required|date',
+            'tgl_pinjam' => 'required|date|after_or_equal:today',
             'eksemplar' => 'required|array|min:1',
             'eksemplar.*' => 'distinct|exists:eksemplar,id_eksemplar',
         ], ['eksemplar.required' => 'Pilih minimal satu buku.']);
@@ -103,7 +103,7 @@ class PeminjamanController extends Controller
     /** Pengembalian: Trigger 3 (status tersedia) dan Trigger 4 (denda otomatis) berjalan di database */
     public function kembali(Request $r, string $id)
     {
-        $r->validate(['tgl_kembali' => 'required|date']);
+        $r->validate(['tgl_kembali' => 'required|date|after_or_equal:today']);
 
         try {
             DB::table('detail_peminjaman')->where('id_detail', $id)->whereNull('TGL_KEMBALI')

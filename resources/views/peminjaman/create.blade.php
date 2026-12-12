@@ -10,7 +10,7 @@
       @foreach ($anggota as $a)<option value="{{ $a->id_anggota }}" @selected(old('id_anggota') == $a->id_anggota)>{{ $a->id_anggota }} - {{ $a->NAMA_ANGGOTA }}</option>@endforeach</select></div>
     <div><label for="id_petugas">Petugas</label><select id="id_petugas" name="id_petugas" required>
       @foreach ($petugas as $p)<option value="{{ $p->id_petugas }}" @selected(old('id_petugas') == $p->id_petugas)>{{ $p->NAMA_PETUGAS }}</option>@endforeach</select></div>
-    <div><label for="tgl_pinjam">Tanggal pinjam</label><input id="tgl_pinjam" type="date" name="tgl_pinjam" value="{{ old('tgl_pinjam', now()->toDateString()) }}" required></div>
+    <div><label for="tgl_pinjam">Tanggal pinjam</label><input id="tgl_pinjam" type="date" name="tgl_pinjam" min="{{ now()->toDateString() }}" value="{{ old('tgl_pinjam', now()->toDateString()) }}" required></div>
   </div>
   <fieldset style="border:1px solid var(--line);border-radius:10px;padding:14px">
     <legend style="font-weight:600;padding:0 6px">Pilih eksemplar yang tersedia</legend>
