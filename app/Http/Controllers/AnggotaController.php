@@ -19,7 +19,7 @@ class AnggotaController extends Controller
             'nama' => 'required|max:100',
             'alamat' => 'nullable|max:150',
             'email' => 'nullable|email|max:100',
-            'tgl_daftar' => $id ? 'required|date' : 'required|date|date_equals:today',
+            'tgl_daftar' => 'required|date|after_or_equal:today',
         ];
     }
 

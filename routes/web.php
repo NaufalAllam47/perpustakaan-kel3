@@ -4,6 +4,7 @@ use App\Http\Controllers\AnggotaController;
 use App\Http\Controllers\BerandaController;
 use App\Http\Controllers\BukuController;
 use App\Http\Controllers\DendaController;
+use App\Http\Controllers\EksemplarController;
 use App\Http\Controllers\LogController;
 use App\Http\Controllers\PeminjamanController;
 use Illuminate\Support\Facades\Route;
@@ -14,6 +15,9 @@ Route::get('/', [BerandaController::class, 'index'])->name('beranda');
 Route::resource('anggota', AnggotaController::class)->except(['show']);
 Route::get('anggota/{id}/riwayat', [AnggotaController::class, 'riwayat'])->name('anggota.riwayat');
 Route::resource('buku', BukuController::class)->except(['show']);
+Route::get('eksemplar', [EksemplarController::class, 'index'])->name('eksemplar.index');
+Route::get('eksemplar/create', [EksemplarController::class, 'create'])->name('eksemplar.create');
+Route::post('eksemplar', [EksemplarController::class, 'store'])->name('eksemplar.store');
 
 // 9.2 Transaction dan Function
 Route::get('peminjaman', [PeminjamanController::class, 'index'])->name('peminjaman.index');

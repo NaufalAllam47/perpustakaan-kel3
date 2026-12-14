@@ -11,6 +11,7 @@
     <td>{{ $b->kategori }}</td><td>{{ $b->penerbit }}</td><td>{{ $b->tahun }}</td>
     <td><span class="badge {{ $b->tersedia > 0 ? 'b-ok' : 'b-bad' }}">{{ $b->tersedia }} eksemplar</span></td>
     <td style="white-space:nowrap">
+      <a class="btn btn-sec" style="padding:0 14px" href="{{ route('eksemplar.create', ['judul' => $b->id]) }}">+ Eksemplar</a>
       <a class="btn btn-sec" style="padding:0 14px" href="{{ route('buku.edit', $b->id) }}">Ubah</a>
       <form class="inline" method="post" action="{{ route('buku.destroy', $b->id) }}" onsubmit="return confirm('Hapus judul ini?')">@csrf @method('DELETE')<button class="btn btn-red">Hapus</button></form>
     </td>

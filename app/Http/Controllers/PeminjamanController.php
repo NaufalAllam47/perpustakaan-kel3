@@ -103,7 +103,7 @@ class PeminjamanController extends Controller
     /** Pengembalian: Trigger 3 (status tersedia) dan Trigger 4 (denda otomatis) berjalan di database */
     public function kembali(Request $r, string $id)
     {
-        $r->validate(['tgl_kembali' => 'required|date|after_or_equal:today']);
+        $r->validate(['tgl_kembali' => 'required|date']);
 
         try {
             DB::table('detail_peminjaman')->where('id_detail', $id)->whereNull('TGL_KEMBALI')
