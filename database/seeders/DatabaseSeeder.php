@@ -21,5 +21,19 @@ class DatabaseSeeder extends Seeder
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
+        $this->call(JenisAnggotaTableSeeder::class);
+        $this->call(KategoriTableSeeder::class);
+        $this->call(PenerbitTableSeeder::class);
+        $this->call(PengarangTableSeeder::class);
+        $this->call(PetugasTableSeeder::class);
+        $this->call(AnggotaTableSeeder::class);
+        $this->call(JudulBukuTableSeeder::class);
+        $this->call(JudulPengarangTableSeeder::class);
+        $this->call(EksemplarTableSeeder::class);
+        $this->call(PeminjamanTableSeeder::class);
+        $this->call(DetailPeminjamanTableSeeder::class);
+        $this->call(DendaTableSeeder::class);
+        $this->call(PembayaranDendaTableSeeder::class);
+        $this->call(LogAktivitasTableSeeder::class);
     }
 }

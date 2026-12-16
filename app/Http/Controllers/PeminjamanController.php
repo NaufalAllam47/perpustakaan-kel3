@@ -13,19 +13,19 @@ class PeminjamanController extends Controller
     public function index()
     {
         $data = DB::select(
-            "SELECT dp.id_detail, pm.id_peminjaman, a.NAMA_ANGGOTA AS anggota, b.JUDUL AS judul,
-                    e.id_eksemplar, pm.TGL_PINJAM AS tgl_pinjam, pm.TGL_BATAS_KEMBALI AS batas,
-                    dp.TGL_KEMBALI AS kembali,
-                    CASE WHEN dp.TGL_KEMBALI IS NULL THEN 'Belum dikembalikan'
-                         WHEN dp.TGL_KEMBALI <= pm.TGL_BATAS_KEMBALI THEN 'Tepat waktu'
-                         ELSE 'Terlambat' END AS status
+            'SELECT dp.id_detail, pm.id_peminjaman, a."NAMA_ANGGOTA" AS anggota, b."JUDUL" AS judul,
+                    e.id_eksemplar, pm."TGL_PINJAM" AS tgl_pinjam, pm."TGL_BATAS_KEMBALI" AS batas,
+                    dp."TGL_KEMBALI" AS kembali,
+                    CASE WHEN dp."TGL_KEMBALI" IS NULL THEN \'Belum dikembalikan\'
+                         WHEN dp."TGL_KEMBALI" <= pm."TGL_BATAS_KEMBALI" THEN \'Tepat waktu\'
+                         ELSE \'Terlambat\' END AS status
              FROM peminjaman pm
-             JOIN anggota a ON pm.ID_ANGGOTA = a.id_anggota
-             JOIN detail_peminjaman dp ON dp.ID_PEMINJAMAN = pm.id_peminjaman
-             JOIN eksemplar e ON dp.ID_EKSEMPLAR = e.id_eksemplar
-             JOIN judul_buku b ON e.ID_JUDUL = b.id_judul
+             JOIN anggota a ON pm."ID_ANGGOTA" = a.id_anggota
+             JOIN detail_peminjaman dp ON dp."ID_PEMINJAMAN" = pm.id_peminjaman
+             JOIN eksemplar e ON dp."ID_EKSEMPLAR" = e.id_eksemplar
+             JOIN judul_buku b ON e."ID_JUDUL" = b.id_judul
              ORDER BY pm.id_peminjaman DESC, dp.id_detail
-             LIMIT 60"
+             LIMIT 60'
         );
 
         return view('peminjaman.index', compact('data'));
@@ -37,9 +37,9 @@ class PeminjamanController extends Controller
             'anggota' => DB::table('anggota')->orderBy('id_anggota')->get(['id_anggota', 'NAMA_ANGGOTA']),
             'petugas' => DB::table('petugas')->orderBy('id_petugas')->get(['id_petugas', 'NAMA_PETUGAS']),
             'eksemplar' => DB::select(
-                "SELECT e.id_eksemplar AS id, e.NO_EKSEMPLAR AS no, b.JUDUL AS judul
-                 FROM eksemplar e JOIN judul_buku b ON e.ID_JUDUL = b.id_judul
-                 WHERE e.STATUS_EKSEMPLAR = 'tersedia' ORDER BY b.JUDUL, e.NO_EKSEMPLAR"
+                'SELECT e.id_eksemplar AS id, e."NO_EKSEMPLAR" AS no, b."JUDUL" AS judul
+                 FROM eksemplar e JOIN judul_buku b ON e."ID_JUDUL" = b.id_judul
+                 WHERE e."STATUS_EKSEMPLAR" = \'tersedia\' ORDER BY b."JUDUL", e."NO_EKSEMPLAR"'
             ),
         ]);
     }

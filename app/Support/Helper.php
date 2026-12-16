@@ -12,7 +12,7 @@ class Helper
     {
         $mulai = strlen($prefix) + 1;
         $max = DB::table($table)
-            ->selectRaw("MAX(CAST(SUBSTRING($kolom, $mulai) AS UNSIGNED)) AS m")
+            ->selectRaw("MAX(CAST(SUBSTRING($kolom, $mulai) AS INTEGER )) AS m")
             ->value('m');
 
         return $prefix . str_pad((string) (($max ?? 0) + 1), $pad, '0', STR_PAD_LEFT);

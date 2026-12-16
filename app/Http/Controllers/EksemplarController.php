@@ -56,7 +56,7 @@ class EksemplarController extends Controller
         DB::beginTransaction();
         try {
             $noAwal = (int) DB::table('eksemplar')->where('ID_JUDUL', $d['id_judul'])
-                ->selectRaw('MAX(CAST(NO_EKSEMPLAR AS UNSIGNED)) AS m')->value('m');
+                ->selectRaw('MAX(CAST("NO_EKSEMPLAR" AS INTEGER)) AS m')->value('m');
 
             for ($i = 1; $i <= $d['jumlah']; $i++) {
                 $id = Helper::next('eksemplar', 'id_eksemplar', $prefix, $pad);

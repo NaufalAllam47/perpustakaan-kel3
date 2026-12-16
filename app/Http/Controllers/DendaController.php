@@ -21,9 +21,9 @@ class DendaController extends Controller
 
         // Function fn_denda_belum_lunas per anggota
         $tunggakan = DB::select(
-            "SELECT t.nama, t.total FROM (
-                SELECT a.NAMA_ANGGOTA AS nama, fn_denda_belum_lunas(a.id_anggota) AS total FROM anggota a
-             ) t WHERE t.total > 0 ORDER BY t.total DESC"
+            'SELECT t.nama, t.total FROM (
+                SELECT a."NAMA_ANGGOTA" AS nama, fn_denda_belum_lunas(a.id_anggota) AS total FROM anggota a
+             ) t WHERE t.total > 0 ORDER BY t.total DESC'
         );
 
         $petugas = DB::table('petugas')->orderBy('id_petugas')->get(['id_petugas', 'NAMA_PETUGAS']);

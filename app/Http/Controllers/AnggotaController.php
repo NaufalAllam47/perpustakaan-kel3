@@ -35,11 +35,11 @@ class AnggotaController extends Controller
     {
         // Function fn_denda_belum_lunas dipanggil langsung di SELECT
         $data = DB::select(
-            "SELECT a.id_anggota AS id, a.NAMA_ANGGOTA AS nama, a.NO_INDUK AS no_induk,
-                    j.NAMA_JENIS AS jenis, a.TGL_DAFTAR AS tgl_daftar,
+            'SELECT a.id_anggota AS id, a."NAMA_ANGGOTA" AS nama, a."NO_INDUK" AS no_induk,
+                    j."NAMA_JENIS" AS jenis, a."TGL_DAFTAR" AS tgl_daftar,
                     fn_denda_belum_lunas(a.id_anggota) AS denda
-             FROM anggota a JOIN jenis_anggota j ON a.ID_JENIS = j.id_jenis
-             ORDER BY a.id_anggota"
+             FROM anggota a JOIN jenis_anggota j ON a."ID_JENIS" = j.id_jenis
+             ORDER BY a.id_anggota'
         );
 
         return view('anggota.index', compact('data'));
@@ -92,13 +92,13 @@ class AnggotaController extends Controller
 
         // Procedure dengan OUT-style hasil: sp_cek_kuota_pinjam (IF/ELSE)
         $pdo = DB::getPdo();
-        $st = $pdo->prepare('CALL sp_cek_kuota_pinjam(?)');
+        $st = $pdo->prepare('SELECT * FROM sp_cek_kuota_pinjam(?)');
         $st->execute([$id]);
         $kuota = $st->fetch(\PDO::FETCH_ASSOC);
         $st->closeCursor();
 
         // Procedure dengan parameter IN: sp_riwayat_anggota
-        $riwayat = DB::select('CALL sp_riwayat_anggota(?)', [$id]);
+        $riwayat = DB::select('SELECT * FROM sp_riwayat_anggota(?)', [$id]);
 
         return view('anggota.riwayat', compact('anggota', 'kuota', 'riwayat'));
     }
